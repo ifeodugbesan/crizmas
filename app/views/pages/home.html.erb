@@ -1,2 +1,90 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<% default = 'https://static-cdn.jtvnw.net/user-default-pictures-uv/ebe4cd89-b4f4-4cd9-adac-2f30151b4209-profile_image-300x300.png' %>
+
+<% 
+  pc_winners = [
+    { name: 'Reeks' },
+    { name: 'HeavyMetal', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/3faf5676-b1aa-4ca3-9822-3774ca493199-profile_image-150x150.png' },
+    { name: 'Wak' },
+    { name: 'Rudylayhens' },
+    { name: 'Fjfound', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/7ae30a98-f2cc-4e2e-8662-6281e7e0dc60-profile_image-150x150.png' },
+    { name: 'QueenBlosssom', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/0d53b899-5689-4153-acf6-ce5185aacab4-profile_image-150x150.jpeg' },
+    { name: 'x_Teebo', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/071a30f4-58b6-4983-b2eb-d9f2f5a9e47f-profile_image-150x150.jpeg' },
+    { name: 'rockoutginobilifan141', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/aa6bd68f-3e85-435d-af69-628b6fa7e694-profile_image-150x150.png' },
+    { name: 'therealcloudgaming', image: 'https://static-cdn.jtvnw.net/user-default-pictures-uv/998f01ae-def8-11e9-b95c-784f43822e80-profile_image-150x150.png' },
+    { name: 'TeeKeeFromCompton', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/92cebd0a-af11-4757-ab83-b83017dc9b30-profile_image-150x150.png' },
+    { name: 'redjunkies', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/0ad0ce0a-2bb3-4ed7-963f-37909aa560b0-profile_image-150x150.png' },
+    { name: 'Tinkerbelle_00', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/df48a93a-8c38-4512-ab18-38c489d71df2-profile_image-150x150.png' },
+    { name: 'whurSHEbeDOTcom', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/32d1e434-bdbb-4586-8bdd-e5c867f768b2-profile_image-150x150.png' },
+  ]
+%>
+
+<% 
+  streamers = [
+    { name: 'Arky', image: 'https://static-cdn.jtvnw.net/jtv_user_pictures/1ed0e0c7-2714-41c3-9848-5eb1696db74a-profile_image-150x150.png', twitch: 'arky' }
+  ]
+%>
+
+<% 
+  game_winners = [
+    
+  ]
+%>
+
+<div class="background" style="background-image: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)), url(<%= asset_path 'bg-pine.jpg' %>);"></div>
+<div class="container content py-5">
+  <div class="title mb-5 pt-5">
+    <h1>25 DAYS OF CRIZMAS</h1>
+    <h2>WITH <span>BILLYCLAUS</span></h2>
+  </div>
+  <h4 class="text-center"><%= link_to 'https://www.twitch.tv/billycriz', 'https://www.twitch.tv/billycriz', class: 'twitch-link', target: "_blank" %></h4>
+  <div class="video mb-5">
+    <%= video_tag "video.mov", controls: true, autoplay: true, preload: "auto", poster: asset_path("crizmas.png") %>
+  </div>
+
+  <h2 class="my-5 text-white text-shadow">Day <%= Date.today.day %> of 25</h2>
+
+
+  <h3 class="text-center text-white text-shadow">PC Winners: <%= pc_winners.length %> </h3> 
+
+  <div class="row mb-5">
+    <% pc_winners.each do |winner| %>
+      <div class="col-12 col-sm-6 col-lg-4">
+        <div class="card p-5 mb-4 d-flex flex-direction-column justify-content-center align-items-center">
+          <h5><%= winner[:name] %></h5>
+          <%= image_tag winner[:image] || default, class: 'avatar-xl' %>
+        </div>
+      </div>
+    <% end %> 
+  </div>
+
+  <h3 class="text-center text-white text-shadow">PC's gifted to Streamers: <%= streamers.length %> </h3> 
+
+  <div class="row">
+    <% streamers.each do |streamer| %>
+      <div class="col-12 col-sm-6 col-lg-4">
+        <%= link_to "https://www.twitch.tv/#{streamer[:twitch]}", target: "_blank", class: "text-decoration-none" do %>
+          <div class="card card-link p-5 mb-4 d-flex flex-direction-column justify-content-center align-items-center">
+            <h5><%= streamer[:name] %></h5>
+            <%= image_tag streamer[:image], class: 'avatar-xl' %>
+          </div>
+        <% end %>
+      </div>
+    <% end %> 
+  </div>
+
+  <h3 class="text-center text-white text-shadow">Game winners: <%= game_winners.length %> </h3> 
+
+  <div class="row">
+    <% game_winners.each do |winner| %>
+      <div class="col-12 col-sm-6 col-lg-4">
+        <%#= link_to "https://www.twitch.tv/#{winner[:twitch]}", target: "_blank", class: "text-decoration-none" do %>
+          <div class="card p-5 mb-4 d-flex flex-direction-column justify-content-center align-items-center">
+            <h5><%= winner[:name] %></h5>
+            <%= image_tag winner[:image], class: 'avatar-xl' %>
+            <!--<h6 class="text-white mt-2">Arc Raiders</h6>-->
+          </div>
+        <%# end %>
+      </div>
+    <% end %> 
+  </div>
+</div>

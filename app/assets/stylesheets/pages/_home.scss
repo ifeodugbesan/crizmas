@@ -1,1 +1,112 @@
 // Specific CSS for your home-page
+
+body {
+  background: linear-gradient(45deg, #d70000, #7a0000);
+}
+
+h1 {
+  text-align: center;
+  font-size: 80px;
+  margin-bottom: 0;
+  @include media-breakpoint-down(lg) {
+    font-size: 60px;
+  }
+  @include media-breakpoint-down(md) {
+    font-size: 52px;
+  }
+  @include media-breakpoint-down(sm) {
+    font-size: 40px;
+  } 
+  
+}
+
+h2 {
+  font-size: 60px;
+  text-align: center;
+  margin-top: -20px;
+  @include media-breakpoint-down(lg) {
+    font-size: 40px;
+  }
+  @include media-breakpoint-down(md) {
+    font-size: 32px;
+    margin-top: -16px;
+  } 
+  @include media-breakpoint-down(sm) {
+    font-size: 28px;
+    margin-top: -10px;
+  } 
+  span {
+    color: green;
+  }
+}
+
+h3 {
+  font-size: 40px;
+  text-align: center;
+  @include media-breakpoint-down(sm) {
+    font-size: 24px;
+  } 
+}
+
+h4 {
+  font-size: 32px;
+}
+
+.title {
+  background: -webkit-linear-gradient(45deg, #ffffff 40%, #4dff00, #4dff00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  h1, h2 {
+    font-family: 'Modak';
+  }
+}
+
+.background {
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+}
+
+.video {
+  max-width: 1000px;
+  margin: 0 auto;
+  video {
+    width: 100%;
+    border-radius: 12px;
+  }
+}
+
+.card {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.1s ease;
+  h5 {
+    color: #ffd6d6;
+  }
+}
+
+.card-link {
+  &:hover {
+    background: rgba(255, 255, 255, 0.6);
+  }
+}
+
+.text-shadow {
+  text-shadow: 0 0 4px black;
+}
+
+.twitch-link {
+  color: white !important;
+  @include media-breakpoint-down(md) {
+    font-size: 28px;
+  }
+  @include media-breakpoint-down(sm) {
+    font-size: 20px;
+  } 
+  &:hover {
+    color: #ae3dae !important;
+  }
+}

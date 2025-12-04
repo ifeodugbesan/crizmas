@@ -1,0 +1,5 @@
+meta_product_name: "25 Days of Crizmas"
+meta_title: "25 Days of Crizmas with BillyClaus"
+meta_description: "25 days filled with giveaways"
+meta_image: "cover.png" # should exist in `app/assets/images/`
+twitter_account: "@BillyCriz" # required for Twitter Cards
